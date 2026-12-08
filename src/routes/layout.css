@@ -1,2 +1,69 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+
+/* ── Architecture diagrams (src/lib/diagrams) ── */
+.arch {
+	display: block;
+	width: 100%;
+	min-width: 640px;
+	height: auto;
+}
+.arch.wide {
+	min-width: 780px;
+}
+.arch text {
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+.arch .node rect {
+	fill: #fff;
+	stroke: #000;
+	stroke-width: 1.5;
+}
+.arch .node.core rect {
+	fill: #000;
+}
+.arch .node.core text {
+	fill: #fff;
+}
+.arch .node.ext rect {
+	stroke-dasharray: 4 3;
+}
+.arch .small {
+	font-size: 9px;
+	font-weight: 400;
+	fill: #6b7280;
+	text-transform: none;
+}
+.arch .node.core .small {
+	fill: #a3a3a3;
+}
+.arch .edge {
+	stroke: #000;
+	stroke-width: 1.5;
+	fill: none;
+}
+.arch .edge.ret {
+	stroke-dasharray: 5 4;
+}
+.arch .lbl {
+	font-size: 9.5px;
+	font-weight: 400;
+	fill: #374151;
+	text-transform: none;
+}
+.arch .zone {
+	fill: none;
+	stroke: #9ca3af;
+	stroke-dasharray: 2 4;
+}
+.arch .zone-label {
+	font-size: 9px;
+	fill: #9ca3af;
+}
+.arch .life {
+	stroke: #9ca3af;
+	stroke-dasharray: 3 4;
+}

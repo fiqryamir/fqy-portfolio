@@ -1,5 +1,5 @@
 <script lang="ts">
-	// No more marquee logic needed
+	import { profile } from '$lib/data';
 </script>
 
 <section
@@ -18,19 +18,45 @@
 		<div
 			class="relative z-10 flex flex-col justify-end border-r border-gray-200 bg-white/50 p-8 backdrop-blur-sm md:col-span-3"
 		>
-			<div class="mb-12">
-				<p class="mb-4 font-mono text-xs text-gray-500">// INTRO_SEQUENCE</p>
-				<p class="text-lg leading-tight font-medium">
-					Full stack engineer with a backend focus. I build business applications, system
-					integrations and AI features.
+			<div class="mb-4">
+				<p
+					class="mb-6 inline-flex items-center gap-2 bg-black px-2 py-1 font-mono text-[10px] font-bold text-white uppercase"
+				>
+					<span class="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+					{profile.availability}
 				</p>
+				<p class="text-lg leading-tight font-medium">{profile.summary}</p>
+				<p class="mt-3 font-mono text-xs text-gray-500">{profile.location}</p>
+
+				<div class="mt-8 flex flex-wrap gap-2 font-mono text-xs font-bold">
+					<a
+						href={profile.resume}
+						target="_blank"
+						class="bg-green-500 px-3 py-2 text-black transition-colors hover:bg-black hover:text-white"
+					>
+						RESUME.PDF ↗
+					</a>
+					<a
+						href="mailto:{profile.email}"
+						class="border border-black px-3 py-2 transition-colors hover:bg-black hover:text-white"
+					>
+						EMAIL ME
+					</a>
+					<a
+						href={profile.links.linkedin}
+						target="_blank"
+						class="border border-gray-200 px-3 py-2 transition-colors hover:border-black"
+					>
+						LINKEDIN
+					</a>
+				</div>
 			</div>
-			<!-- Simple Down Arrow -->
-			<div class="mt-auto"></div>
 		</div>
 
 		<!-- RIGHT COLUMN: Big Text -->
-		<div class="relative flex flex-col justify-center overflow-hidden md:col-span-9">
+		<div
+			class="relative order-first flex flex-col justify-center overflow-hidden md:order-none md:col-span-9"
+		>
 			<!-- Crosshair Deco -->
 			<div
 				class="absolute top-1/2 left-1/2 h-px w-full -translate-x-1/2 -translate-y-1/2 bg-black opacity-20"
@@ -40,17 +66,21 @@
 			></div>
 
 			<!-- THE BIG TEXT -->
-			<div class="relative z-20 w-full px-8 mix-blend-hard-light">
-				<h1
+			<div class="relative z-20 w-full px-8 py-12 mix-blend-hard-light md:py-0">
+				<p class="mb-6 font-mono text-xs text-black">// HELLO, I'M</p>
+				<h1 class="mb-6 text-5xl leading-[0.9] font-black tracking-tighter uppercase md:text-7xl">
+					{profile.name}
+				</h1>
+				<p
 					class="hover:text-outline cursor-default text-[11vw] leading-[0.8] font-black tracking-tighter transition-all duration-500"
 				>
 					SOFTWARE
-				</h1>
-				<h1
+				</p>
+				<p
 					class="text-outline ml-[10vw] cursor-default text-[11vw] leading-[0.8] font-black tracking-tighter transition-all duration-500 hover:text-black"
 				>
 					ENGINEER
-				</h1>
+				</p>
 			</div>
 		</div>
 	</div>

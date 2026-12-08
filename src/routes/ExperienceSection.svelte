@@ -1,34 +1,5 @@
 <script lang="ts">
-	const jobs = [
-		{
-			id: '01',
-			role: 'Full Stack Engineer',
-			company: 'Telekom Malaysia',
-			location: 'Kuala Lumpur, WP',
-			period: 'May 2024 — Present',
-			tech: ['TypeScript', 'NestJS', 'SvelteKit', 'Angular', 'MySQL', 'Prisma', 'Redis', 'BullMQ'],
-			points: [
-				'Build web applications used by multiple organisations, from the database to the screens.',
-				'Connect systems through APIs and build automated notifications and reports.',
-				'Set up automated deployment, backup and testing.',
-				'Maintain an asset management system, including its data exchange with SAP.',
-				'Made pages load 50% faster by improving APIs and the database.'
-			]
-		},
-		{
-			id: '02',
-			role: 'Frontend Engineer',
-			company: 'TM R&D',
-			location: 'Cyberjaya, Selangor',
-			period: 'Jan 2024 — Apr 2024',
-			tech: ['JavaScript', 'Webix', 'JIRA', 'Agile'],
-			points: [
-				'Engineered critical frontend solutions for a large-scale workforce management system.',
-				'Improved core functionality and user workflow using the Webix framework.',
-				'Contributed effectively within an Agile (Scrum) environment for sprint planning.'
-			]
-		}
-	];
+	import { jobs } from '$lib/data';
 </script>
 
 <section class="relative w-full border-b border-gray-200 bg-white font-sans text-black">

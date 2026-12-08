@@ -1,25 +1,11 @@
 <script lang="ts">
-	const skills = [
-		{ category: 'LANGUAGES', items: ['TypeScript', 'JavaScript', 'SQL', 'Python', 'Dart'] },
-		{
-			category: 'FRONTEND',
-			items: ['SvelteKit', 'React', 'Next.js', 'Angular', 'Flutter', 'HTML5', 'CSS3', 'Chart.js']
-		},
-		{
-			category: 'BACKEND',
-			items: ['Node.js', 'NestJS', 'Express.js', 'Prisma', 'BullMQ', 'REST APIs']
-		},
-		{ category: 'DATABASES', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis'] },
-		{
-			category: 'DEVOPS & QUALITY',
-			items: ['Docker', 'GitHub Actions', 'Nginx', 'PM2', 'Playwright', 'SonarQube', 'Git', 'JIRA']
-		}
-	];
+	import { profile, skills, usedIn } from '$lib/data';
 
 	const socialLinks = [
-		{ label: 'LINKEDIN', url: 'https://linkedin.com/in/fiqrymuhammad' },
-		{ label: 'GITHUB', url: 'https://github.com/fiqryamir' },
-		{ label: 'EMAIL', url: 'mailto:mfiqry@outlook.com' }
+		{ label: 'RESUME.PDF', url: profile.resume },
+		{ label: 'LINKEDIN', url: profile.links.linkedin },
+		{ label: 'GITHUB', url: profile.links.github },
+		{ label: 'EMAIL', url: `mailto:${profile.email}` }
 	];
 </script>
 
@@ -61,6 +47,10 @@
 
 		<!-- RIGHT COL: The Dense Grid (9 Cols) -->
 		<div class="relative z-10 md:col-span-9">
+			<div class="border-b border-white/20 p-8 md:p-12">
+				<h2 class="text-4xl font-black tracking-tighter uppercase md:text-6xl">Skills</h2>
+				<p class="mt-2 font-mono text-sm opacity-50">// WITH_WHERE_I_USED_THEM</p>
+			</div>
 			{#each skills as group}
 				<!-- SKILL CATEGORY ROW -->
 				<div class="border-b border-white/20">
@@ -85,6 +75,13 @@
 								<span class="relative z-10 font-mono text-xs font-bold tracking-wider uppercase">
 									{skill}
 								</span>
+								{#if usedIn(skill).length}
+									<span
+										class="relative z-10 mt-1 block font-mono text-[9px] leading-snug uppercase opacity-50"
+									>
+										↳ {usedIn(skill).join(', ')}
+									</span>
+								{/if}
 							</div>
 						{/each}
 					</div>
@@ -107,14 +104,14 @@
 					<p
 						class="mb-4 inline-block bg-black px-2 py-0.5 font-mono text-[10px] font-bold text-white"
 					>
-						// STATUS: OPEN TO CONVERSATIONS
+						// STATUS: {profile.availability.toUpperCase()}
 					</p>
 					<h2 class="mb-8 text-6xl leading-[0.85] font-black tracking-tighter md:text-8xl">
 						LET'S<br />BUILD.
 					</h2>
 
 					<a
-						href="mailto:mfiqry@outlook.com"
+						href="mailto:{profile.email}"
 						class="group inline-flex items-center gap-4 border-b-4 border-black pb-1 text-xl font-bold transition-all hover:pb-2"
 					>
 						<span class="transition-transform group-hover:translate-x-2">INITIATE_CONTACT</span>

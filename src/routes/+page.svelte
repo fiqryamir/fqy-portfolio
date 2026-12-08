@@ -4,15 +4,18 @@
 	import ExperienceSection from './ExperienceSection.svelte';
 	import ProjectSection from './ProjectSection.svelte';
 	import SkillsFooterSection from './SkillsFooterSection.svelte';
+	import AboutSection from './AboutSection.svelte';
+	import { profile } from '$lib/data';
 	import { fade, fly } from 'svelte/transition';
 	import Logo from './Logo.svelte';
 
 	// Mapping ID to Label for the Header
 	const navItems = [
 		{ id: 'hero', label: 'INTRO' },
-		{ id: 'experience', label: 'LOGS' },
-		{ id: 'projects', label: 'MODULES' },
-		{ id: 'skills', label: 'SYSTEM' }
+		{ id: 'about', label: 'ABOUT' },
+		{ id: 'experience', label: 'EXPERIENCE' },
+		{ id: 'projects', label: 'PROJECTS' },
+		{ id: 'skills', label: 'SKILLS' }
 	];
 
 	let activeSection = 'hero';
@@ -35,7 +38,11 @@
 	}
 
 	onMount(() => {
-		const returning = document.documentElement.classList.contains('booted');
+		// Recruiters are first-time visitors: keep the boot short, and skip it
+		// entirely for returning visitors or anyone who prefers reduced motion.
+		const returning =
+			document.documentElement.classList.contains('booted') ||
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (returning) loading = false;
 		try {
 			localStorage.setItem('booted', '1');
@@ -59,9 +66,17 @@
 						clearInterval(interval);
 						setTimeout(() => {
 							loading = false;
-						}, 500); // Fade out
+						}, 150); // Fade out
 					}
-				}, 300); // Speed of text change
+				}, 150); // Speed of text change
+
+		// Any click or key press skips the boot screen
+		const skip = () => {
+			clearInterval(interval);
+			loading = false;
+		};
+		window.addEventListener('pointerdown', skip, { once: true });
+		window.addEventListener('keydown', skip, { once: true });
 
 		// Observer to track which section is visible
 		const observer = new IntersectionObserver(
@@ -84,44 +99,17 @@
 			if (el) observer.observe(el);
 		});
 
-		return () => observer.disconnect();
+		return () => {
+			observer.disconnect();
+			clearInterval(interval);
+			window.removeEventListener('pointerdown', skip);
+			window.removeEventListener('keydown', skip);
+		};
 	});
 
 	function toggleMenu() {
 		isMenuOpen = !isMenuOpen;
 	}
-
-	// Action items for the menu
-	const menuItems = [
-		{
-			label: 'HOME',
-			action: () => {
-				scrollToSection('hero');
-				toggleMenu();
-			}
-		},
-		{
-			label: 'LOGS',
-			action: () => {
-				scrollToSection('experience');
-				toggleMenu();
-			}
-		},
-		{
-			label: 'MODULES',
-			action: () => {
-				scrollToSection('projects');
-				toggleMenu();
-			}
-		},
-		{
-			label: 'SYSTEM',
-			action: () => {
-				scrollToSection('skills');
-				toggleMenu();
-			}
-		}
-	];
 
 	function handleScroll() {
 		if (!mainContainer) return;
@@ -145,10 +133,11 @@
 			<!-- Progress Bar -->
 			<div class="mt-4 h-1 w-full overflow-hidden rounded bg-gray-800">
 				<div
-					class="h-full animate-[width_1.5s_ease-in-out_forwards] bg-green-500"
+					class="h-full animate-[width_0.8s_ease-in-out_forwards] bg-green-500"
 					style="width: 0%"
 				></div>
 			</div>
+			<div class="mt-6 text-[10px] text-gray-600">CLICK OR PRESS ANY KEY TO SKIP</div>
 		</div>
 	</div>
 {/if}
@@ -194,14 +183,14 @@
 									scrollToSection(item.id);
 									toggleMenu();
 								}}
-								class="text-left text-6xl leading-none font-black tracking-tighter transition-all duration-300 hover:translate-x-2 hover:text-green-400"
+								class="text-left text-5xl leading-none font-black tracking-tighter transition-all duration-300 hover:translate-x-2 hover:text-green-400"
 							>
 								{item.label}
 							</button>
 						{/each}
 
 						<!-- THE GREEN BOX (Resume) -->
-						<a href="/resume.pdf" target="_blank" class="group mt-8 w-fit">
+						<a href={profile.resume} target="_blank" class="group mt-8 w-fit">
 							<div
 								class="bg-green-500 px-4 py-2 text-4xl font-black tracking-tighter text-black transition-colors group-hover:bg-white"
 							>
@@ -217,12 +206,12 @@
 							<h4 class="mb-2 font-mono text-[10px] text-gray-500">CONNECT</h4>
 							<div class="flex flex-col gap-1 font-mono text-xs font-bold text-gray-300">
 								<a
-									href="https://linkedin.com/in/fiqrymuhammad"
+									href={profile.links.linkedin}
 									target="_blank"
 									class="transition-colors hover:text-green-400">LINKEDIN</a
 								>
 								<a
-									href="https://github.com/fiqryamir"
+									href={profile.links.github}
 									target="_blank"
 									class="transition-colors hover:text-green-400">GITHUB</a
 								>
@@ -351,18 +340,14 @@
 				</div>
 			</div>
 
-			<!-- [RIGHT BOX]: Status Indicator -->
-			<div
-				class="flex h-full w-24 items-center justify-center border-l border-gray-200 px-4 font-mono text-[10px] font-bold"
+			<!-- [RIGHT BOX]: Resume -->
+			<a
+				href={profile.resume}
+				target="_blank"
+				class="flex h-full items-center justify-center border-l border-gray-200 bg-green-500 px-4 font-mono text-[10px] font-bold text-black transition-colors hover:bg-black hover:text-white md:px-6"
 			>
-				<div class="relative mr-2 flex h-2 w-2">
-					<span
-						class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"
-					></span>
-					<span class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
-				</div>
-				ONLINE
-			</div>
+				RESUME<span class="hidden opacity-60 sm:inline">.PDF ↗</span>
+			</a>
 		</header>
 
 		<!-- 2. MAIN LAYOUT -->
@@ -386,6 +371,9 @@
 					<!-- We wrap sections in divs with IDs for scrolling -->
 					<div id="hero" class="w-full">
 						<HeroSection />
+					</div>
+					<div id="about" class="w-full">
+						<AboutSection />
 					</div>
 					<div id="experience" class="w-full">
 						<ExperienceSection />
