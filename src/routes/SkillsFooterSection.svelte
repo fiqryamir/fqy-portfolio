@@ -1,13 +1,19 @@
 <script lang="ts">
 	const skills = [
-		{ category: 'LANGUAGES', items: ['TypeScript', 'JavaScript', 'Dart', 'SQL', 'Python'] },
+		{ category: 'LANGUAGES', items: ['TypeScript', 'JavaScript', 'SQL', 'Python', 'Dart'] },
 		{
 			category: 'FRONTEND',
-			items: ['Next.js', 'React', 'Angular', 'Flutter', 'HTML5', 'CSS3', 'Material-UI', 'Chart.js']
+			items: ['SvelteKit', 'React', 'Next.js', 'Angular', 'Flutter', 'HTML5', 'CSS3', 'Chart.js']
 		},
-		{ category: 'BACKEND', items: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs'] },
-		{ category: 'DATABASES', items: ['MySQL', 'MongoDB', 'PostgreSQL', 'Redis', 'Firebase'] },
-		{ category: 'DEVOPS', items: ['Git', 'Docker', 'Nginx', 'PM2', 'JIRA', 'Postman'] }
+		{
+			category: 'BACKEND',
+			items: ['Node.js', 'NestJS', 'Express.js', 'Prisma', 'BullMQ', 'REST APIs']
+		},
+		{ category: 'DATABASES', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis'] },
+		{
+			category: 'DEVOPS & QUALITY',
+			items: ['Docker', 'GitHub Actions', 'Nginx', 'PM2', 'Playwright', 'SonarQube', 'Git', 'JIRA']
+		}
 	];
 
 	const socialLinks = [
@@ -79,13 +85,6 @@
 								<span class="relative z-10 font-mono text-xs font-bold tracking-wider uppercase">
 									{skill}
 								</span>
-
-								<!-- Random Number Deco -->
-								<span
-									class="absolute right-2 bottom-1 font-mono text-[8px] opacity-20 group-hover:opacity-100"
-								>
-									v.{Math.floor(Math.random() * 9)}.0
-								</span>
 							</div>
 						{/each}
 					</div>
@@ -108,7 +107,7 @@
 					<p
 						class="mb-4 inline-block bg-black px-2 py-0.5 font-mono text-[10px] font-bold text-white"
 					>
-						// STATUS: AVAILABLE FOR HIRE
+						// STATUS: OPEN TO CONVERSATIONS
 					</p>
 					<h2 class="mb-8 text-6xl leading-[0.85] font-black tracking-tighter md:text-8xl">
 						LET'S<br />BUILD.
@@ -134,7 +133,7 @@
 							[{link.label}]
 						</a>
 					{/each}
-					<p class="mt-8 text-[10px] opacity-40">© 2025 FIQRY.DEV // SYSTEM_VER_1.0</p>
+					<p class="mt-8 text-[10px] opacity-40">© 2026 FIQRY.DEV // SYSTEM_VER_1.0</p>
 				</div>
 			</div>
 		</div>

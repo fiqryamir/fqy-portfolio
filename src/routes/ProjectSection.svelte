@@ -2,33 +2,133 @@
 	const projects = [
 		{
 			id: 'PROJ_01',
-			title: 'Smartmap Explorer',
-			subtitle: 'Configurable Dashboard',
-			year: '2024',
-			stack: ['React', 'Material-UI', 'Chart.js'],
-			desc: 'Dynamic client-facing dashboard platform enabling users to build real-time data widgets.',
+			title: 'ASITs',
+			subtitle: 'Asset & Service Management',
+			year: '2025',
+			stack: ['SvelteKit', 'NestJS', 'Prisma', 'MySQL', 'BullMQ'],
+			desc: 'A platform for organisations to manage their assets, bookings, maintenance and support tickets.',
 			status: 'DEPLOYED',
-			link: '#'
+			link: null,
+			highlights: [
+				'Multi-tenant: each organisation’s data is kept separate',
+				'Access controlled by organisation, department and user role',
+				'Asset inventory and lifecycle tracking with QR scanning and maps',
+				'Reservations and stock requests, with double-booking prevention',
+				'Maintenance work orders, preventive schedules and a technician workspace',
+				'Reports in CSV, PDF and Excel, plus helpdesk ticket integration',
+				'AI chatbot and speech-assisted drafting of field reports'
+			]
 		},
 		{
 			id: 'PROJ_02',
 			title: 'TRACEY',
 			subtitle: 'Enterprise Asset Mgmt',
 			year: '2024',
-			stack: ['Angular', 'TypeScript', 'MySQL', 'Express'],
-			desc: 'Secure role-based authorization system for a large-scale enterprise platform.',
+			stack: ['Angular', 'TypeScript', 'Node.js', 'MySQL'],
+			desc: 'Tracks company assets and licences, sends expiry reminders and shares data with SAP.',
 			status: 'INTERNAL',
-			link: '#'
+			link: null,
+			highlights: [
+				'Asset retirement and disposal with approval steps',
+				'Licence and end-of-life tracking with expiry email reminders',
+				'Bulk uploads and data exports',
+				'Data exchange with SAP'
+			]
 		},
 		{
 			id: 'PROJ_03',
-			title: 'Arbitrage Platform',
-			subtitle: 'Real-Time Trading Bot',
-			year: '2025',
-			stack: ['Next.js', 'Python', 'FastAPI', 'Redis'],
-			desc: 'Distributed backend with independent Python workers for arbitrage detection.',
+			title: 'Aurora',
+			subtitle: 'Request Management',
+			year: '2026',
+			stack: ['Workflows', 'Access Control', 'History'],
+			desc: 'Submit and track internal requests, with a full history of each one.',
 			status: 'IN_DEV',
-			link: '#'
+			link: null,
+			highlights: [
+				'Save drafts, submit, return and resubmit requests',
+				'Five-step form for Project ID and purchase requisition requests',
+				'Access based on team, project and role',
+				'Unique request numbers and a full history of changes'
+			]
+		},
+		{
+			id: 'PROJ_04',
+			title: 'Smart City',
+			subtitle: 'Facility Booking Platform',
+			year: '2025',
+			stack: ['Next.js', 'TypeScript', 'Docker', 'Nginx'],
+			desc: 'Online facility booking for the public, with a dashboard for staff.',
+			status: 'IN_DEV',
+			link: null,
+			highlights: [
+				'Search facilities, book a slot and choose a payment method',
+				'Staff, person-in-charge and approver accounts per facility',
+				'Record of changes to facilities, pricing, promotions and payments',
+				'Sign-up and login with multi-factor authentication'
+			]
+		},
+		{
+			id: 'PROJ_05',
+			title: 'Mount Trail',
+			subtitle: 'Hiking Operations App',
+			year: '2025',
+			stack: ['Mobile', 'REST APIs', 'PHP'],
+			desc: 'A hiking app for bookings, permits, payments and emergency SOS.',
+			status: 'IN_DEV',
+			link: null,
+			highlights: [
+				'Booking, checkout and payment',
+				'Permit generation and QR scanning',
+				'Emergency SOS and trail map navigation',
+				'Guide assignment and availability management'
+			]
+		},
+		{
+			id: 'PROJ_06',
+			title: 'Netstack UTHM',
+			subtitle: 'Tree Asset Management',
+			year: '2026',
+			stack: ['Maps', 'Dashboards', 'Bulk Import'],
+			desc: 'Records and maps trees, and manages their approval and maintenance.',
+			status: 'IN_DEV',
+			link: null,
+			highlights: [
+				'Tree species and category records with photos',
+				'Access by area, with approval and maintenance steps',
+				'Filtered maps and dashboards',
+				'Bulk import and export'
+			]
+		},
+		{
+			id: 'PROJ_07',
+			title: 'Smartmap Explorer',
+			subtitle: 'Configurable Dashboard',
+			year: '2024',
+			stack: ['React', 'Material-UI', 'Chart.js'],
+			desc: 'Lets clients build their own dashboards with maps and charts.',
+			status: 'DEPLOYED',
+			link: null,
+			highlights: [
+				'Build and customise widgets for maps, metrics and charts',
+				'Real-time data visualisation',
+				'Reusable components and API adapters for different data sources'
+			]
+		},
+		{
+			id: 'PROJ_08',
+			title: 'BullMQ Dash',
+			subtitle: 'Open-Source Queue Dashboard',
+			year: '2026',
+			stack: ['TypeScript', 'React', 'Node.js', 'BullMQ'],
+			desc: 'A free tool that helps developers see why background tasks failed.',
+			status: 'ALPHA',
+			link: 'https://github.com/fiqryamir/bullmq-dash',
+			highlights: [
+				'See each job’s status, attempts, logs and errors',
+				'Search jobs across queues and view workers',
+				'Flow graphs and historical metrics',
+				'Packages for Express, Fastify, NestJS and the command line'
+			]
 		}
 	];
 </script>
@@ -40,10 +140,7 @@
 		<!-- BACKGROUND GRID LINES (Matches Experience Section) -->
 		<div class="pointer-events-none absolute inset-0 grid grid-cols-12">
 			<div class="col-span-3 h-full border-r border-gray-200"></div>
-			<div class="col-span-9 grid h-full grid-cols-2">
-				<div class="h-full border-r border-gray-200"></div>
-				<!-- Last col edge -->
-			</div>
+			<div class="col-span-9 h-full"></div>
 		</div>
 
 		<!-- LEFT COL: Sticky Title (3 Cols) -->
@@ -92,8 +189,8 @@
 			</div>
 
 			<!-- PROJECTS GRID -->
-			<div class="grid grid-cols-1 md:grid-cols-2">
-				{#each projects as project, i}
+			<div class="flex flex-col">
+				{#each projects as project}
 					<!-- PROJECT CARD -->
 					<!-- 
                        - Added 'border-gray-200' instead of black.
@@ -101,11 +198,9 @@
                     -->
 					<a
 						href={project.link}
-						class="group relative flex h-96 flex-col justify-between overflow-hidden border-b border-gray-200 bg-white p-8 transition-colors duration-500 hover:bg-black hover:text-white {i %
-							2 ===
-						0
-							? 'md:border-r'
-							: ''}"
+						target={project.link ? '_blank' : undefined}
+						rel={project.link ? 'noopener noreferrer' : undefined}
+						class="group relative flex flex-col overflow-hidden border-b border-gray-200 bg-white p-8 transition-colors duration-500 hover:bg-black hover:text-white md:px-12"
 					>
 						<!-- BACKGROUND GRID (Visible on Hover) -->
 						<div
@@ -137,7 +232,7 @@
 						</div>
 
 						<!-- MIDDLE: The Content -->
-						<div class="relative z-10 mt-auto">
+						<div class="relative z-10 mt-6">
 							<!-- Year -->
 							<div
 								class="mb-2 font-mono text-xs opacity-50 transition-opacity group-hover:opacity-100"
@@ -157,12 +252,18 @@
 								{project.subtitle}
 							</h4>
 
-							<!-- Description (Hidden initially, slides up on hover) -->
-							<p
-								class="max-w-xs translate-y-4 text-sm leading-relaxed opacity-0 transition-all delay-100 duration-300 group-hover:translate-y-0 group-hover:opacity-100"
-							>
+							<!-- Description -->
+							<p class="max-w-2xl text-sm leading-relaxed">
 								{project.desc}
 							</p>
+
+							{#if project.highlights}
+								<ul class="mt-4 space-y-2 font-mono text-xs">
+									{#each project.highlights as highlight}
+										<li class="flex gap-2"><span>+</span>{highlight}</li>
+									{/each}
+								</ul>
+							{/if}
 						</div>
 
 						<!-- BOTTOM: Tech Stack -->
@@ -185,11 +286,6 @@
 						></div>
 					</a>
 				{/each}
-
-				<!-- FILLER BLOCK (Matches the gray grid style) -->
-				<div
-					class="h-96 border-b border-gray-200 bg-[url('https://www.transparenttextures.com/patterns/diagonal-stripes.png')] opacity-10"
-				></div>
 			</div>
 		</div>
 	</div>

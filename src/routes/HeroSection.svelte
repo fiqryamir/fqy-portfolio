@@ -21,7 +21,8 @@
 			<div class="mb-12">
 				<p class="mb-4 font-mono text-xs text-gray-500">// INTRO_SEQUENCE</p>
 				<p class="text-lg leading-tight font-medium">
-					Building scalable applications and REST APIs in Agile environments.
+					Full stack engineer with a backend focus. I build business applications, system
+					integrations and AI features.
 				</p>
 			</div>
 			<!-- Simple Down Arrow -->
@@ -84,7 +85,15 @@
 
 <style>
 	.text-outline {
-		color: transparent;
+		/* Fill painted over a double-width stroke hides the overlapping glyph contours */
+		color: white;
 		-webkit-text-stroke: 2px black;
+		paint-order: stroke fill;
+	}
+
+	@media (min-width: 768px) {
+		.text-outline {
+			-webkit-text-stroke-width: 4px;
+		}
 	}
 </style>

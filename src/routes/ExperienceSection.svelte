@@ -6,11 +6,13 @@
 			company: 'Telekom Malaysia',
 			location: 'Kuala Lumpur, WP',
 			period: 'May 2024 — Present',
-			tech: ['React', 'Node.js', 'Express', 'TypeScript', 'Angular', 'MySQL'],
+			tech: ['TypeScript', 'NestJS', 'SvelteKit', 'Angular', 'MySQL', 'Prisma', 'Redis', 'BullMQ'],
 			points: [
-				'Drove a 50% reduction in page load times by refactoring API calls and normalizing database schemas.',
-				'Delivered a client-facing configurable dashboard using React and Chart.js.',
-				'Led the development of a smart city proof-of-concept (POC) using Next.js and TypeScript.'
+				'Build web applications used by multiple organisations, from the database to the screens.',
+				'Connect systems through APIs and build automated notifications and reports.',
+				'Set up automated deployment, backup and testing.',
+				'Maintain an asset management system, including its data exchange with SAP.',
+				'Made pages load 50% faster by improving APIs and the database.'
 			]
 		},
 		{
@@ -109,9 +111,11 @@
 							{#each job.points as point}
 								<li class="flex items-start gap-4">
 									<span
-										class="mt-2.5 h-1.5 w-1.5 bg-gray-300 transition-colors group-hover:bg-black"
+										class="mt-2.5 h-1.5 w-1.5 shrink-0 bg-gray-300 transition-colors group-hover:bg-black"
 									></span>
-									<p class="max-w-2xl font-sans text-lg leading-relaxed font-medium text-gray-800">
+									<p
+										class="max-w-2xl font-sans text-base leading-relaxed font-medium text-gray-800 md:text-lg"
+									>
 										{point}
 									</p>
 								</li>

@@ -35,6 +35,12 @@
 	}
 
 	onMount(() => {
+		const returning = document.documentElement.classList.contains('booted');
+		if (returning) loading = false;
+		try {
+			localStorage.setItem('booted', '1');
+		} catch {}
+
 		const steps = [
 			'ESTABLISHING_CONNECTION...',
 			'MOUNTING_DRIVES...',
@@ -43,17 +49,19 @@
 		];
 
 		let i = 0;
-		const interval = setInterval(() => {
-			if (i < steps.length) {
-				loadingText = steps[i];
-				i++;
-			} else {
-				clearInterval(interval);
-				setTimeout(() => {
-					loading = false;
-				}, 500); // Fade out
-			}
-		}, 300); // Speed of text change
+		const interval = returning
+			? undefined
+			: setInterval(() => {
+					if (i < steps.length) {
+						loadingText = steps[i];
+						i++;
+					} else {
+						clearInterval(interval);
+						setTimeout(() => {
+							loading = false;
+						}, 500); // Fade out
+					}
+				}, 300); // Speed of text change
 
 		// Observer to track which section is visible
 		const observer = new IntersectionObserver(
@@ -128,7 +136,7 @@
 
 {#if loading}
 	<div
-		class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black font-mono text-white"
+		class="boot-screen fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black font-mono text-white"
 		transition:fade
 	>
 		<div class="w-64">
@@ -155,11 +163,13 @@
 	>
 		{#if isMenuOpen}
 			<!-- Backdrop (Click to close) -->
-			<div
+			<button
+				type="button"
+				aria-label="Close menu"
 				class="absolute inset-0 z-50 cursor-pointer bg-black/50 backdrop-blur-sm"
 				on:click={toggleMenu}
 				transition:fly={{ duration: 300, opacity: 0 }}
-			></div>
+			></button>
 
 			<!-- The Drawer Container -->
 			<div
@@ -206,8 +216,16 @@
 						<div>
 							<h4 class="mb-2 font-mono text-[10px] text-gray-500">CONNECT</h4>
 							<div class="flex flex-col gap-1 font-mono text-xs font-bold text-gray-300">
-								<a href="#" class="transition-colors hover:text-green-400">LINKEDIN</a>
-								<a href="#" class="transition-colors hover:text-green-400">GITHUB</a>
+								<a
+									href="https://linkedin.com/in/fiqrymuhammad"
+									target="_blank"
+									class="transition-colors hover:text-green-400">LINKEDIN</a
+								>
+								<a
+									href="https://github.com/fiqryamir"
+									target="_blank"
+									class="transition-colors hover:text-green-400">GITHUB</a
+								>
 							</div>
 						</div>
 						<div>
@@ -230,6 +248,7 @@
 					<div class="flex w-full items-center justify-center border-b border-gray-800 py-3">
 						<!-- Top: Close Button (Cross) -->
 						<button
+							aria-label="Close menu"
 							on:click={toggleMenu}
 							class="group flex h-10 w-10 items-center justify-center transition-all hover:border-white hover:bg-white hover:text-black"
 						>
@@ -267,7 +286,10 @@
 			class="z-40 flex h-16 shrink-0 items-center border-b border-gray-200 bg-white p-0 md:h-16"
 		>
 			<!-- [LEFT BOX]: Hamburger -->
-			<div
+			<button
+				type="button"
+				aria-label="Open menu"
+				aria-expanded={isMenuOpen}
 				class="flex h-full w-16 cursor-pointer items-center justify-center border-r border-gray-200 transition-colors hover:bg-gray-50"
 				on:click={toggleMenu}
 			>
@@ -282,7 +304,7 @@
 						d="M224,160a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,160ZM40,104H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Z"
 					/>
 				</svg>
-			</div>
+			</button>
 
 			<!-- [MIDDLE AREA]: THE PROGRESS VESSEL -->
 			<!-- This is the area besides the hamburger that fills up -->
@@ -347,7 +369,7 @@
 		<div class="relative flex flex-1 overflow-hidden">
 			<!-- FIXED LEFT SIDEBAR -->
 			<aside
-				class="z-30 flex w-16 shrink-0 flex-col items-center justify-between border-r border-gray-200 bg-white py-6 md:w-16"
+				class="z-30 hidden w-16 shrink-0 flex-col items-center justify-between border-r border-gray-200 bg-white py-6 md:flex"
 			>
 				<!-- <Logo /> -->
 				<!-- Center Crosshair -->
@@ -381,6 +403,10 @@
 </div>
 
 <style>
+	:global(html.booted) .boot-screen {
+		display: none;
+	}
+
 	/* Hide Scrollbar */
 	.scrollbar-hide::-webkit-scrollbar {
 		display: none;
